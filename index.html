@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة عيد الفطر 2026 🌙</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #f1c40f;
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border-bottom: 8px solid var(--secondary-color);
+            position: relative;
+            z-index: 10;
+            animation: bounceIn 1.2s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+            80% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin: 10px 0;
+            font-weight: 900;
+        }
+
+        p {
+            color: #444;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .gift-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff9db;
+            border: 2px dashed #f39c12;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .gift-box span {
+            display: block;
+            font-size: 0.9rem;
+            color: #d35400;
+        }
+
+        .gift-box strong {
+            font-size: 1.4rem;
+            color: #2c3e50;
+        }
+
+        /* لمسة جمالية للخلفية */
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="decoration" style="top: 10%; left: 10%;">⭐</div>
+    <div class="decoration" style="bottom: 15%; right: 12%;">🌙</div>
+    <div class="decoration" style="top: 20%; right: 20%;">🎈</div>
+
+    <div class="card">
+        <span class="icon">✨🌙✨</span>
+        <h1>عيدكم مبارك!</h1>
+        <p>كل عام وأنتم بألف خير، عساكم من عواده وتقبل الله طاعاتكم.</p>
+        
+        <div class="gift-box" onclick="fireWorks()">
+            <span>🎁 اضغط هنا لمفاجأة العيدية 🎁</span>
+            <strong>EID-HAPPY-2026</strong>
+        </div>
+    </div>
+
+    <script>
+        // دالة إطلاق القصاصات
+        function fireWorks() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 3,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#27ae60', '#f1c40f', '#ff5e57']
+              });
+              confetti({
+                particleCount: 3,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#27ae60', '#f1c40f', '#ff5e57']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+
+        // تشغيل تلقائي عند فتح الصفحة
+        window.onload = function() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            // تكرار بسيط كل 10 ثواني لإبقاء الحركة
+            setInterval(() => {
+                confetti({
+                    particleCount: 50,
+                    startVelocity: 30,
+                    spread: 360,
+                    origin: {
+                        x: Math.random(),
+                        y: Math.random() - 0.2
+                    }
+                });
+            }, 10000);
+        };
+    </script>
+
+</body>
+</html>
